@@ -24,9 +24,10 @@ BASE_DIR = PROJECT_DIR.parent
 # Application definition
 
 INSTALLED_APPS = [
-    "apps.images",
     "home",
     "search",
+    "apps.images",
+    "apps.documents",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.embeds",
@@ -187,4 +188,10 @@ WAGTAILDOCS_MAX_UPLOAD_SIZE = 10 * 1024 * 1024  # 10MB
 
 # Configure Wagtail to use the custom image model defined in apps/images/models.py
 WAGTAILIMAGES_IMAGE_MODEL = "images.CustomImage"
+
+# Allowed file extensions for images in the image library.
+WAGTAILIMAGES_EXTENSIONS = ['jpg', 'jpeg', 'png', 'gif', 'svg','webp']
+
+# Custom document model for Wagtail documents.
+WAGTAILDOCS_DOCUMENT_MODEL = "documents.CustomDocument"
 

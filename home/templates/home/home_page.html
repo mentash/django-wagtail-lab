@@ -26,5 +26,9 @@
 
 {% endif %}
 
+{% if page.document %}
+    <a href="{{ page.document.url }}">{{ page.document.title }}</a>
+{% endif %}
+
 
 {% endblock content %}

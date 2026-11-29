@@ -2,6 +2,7 @@ from django.db import models
 from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
 from wagtail.images import get_image_model
+from wagtail.documents import get_document_model
 
 from wagtail.models import Page
 
@@ -20,8 +21,18 @@ class HomePage(Page):
         related_name='+'
     )
 
+
+    document = models.ForeignKey(
+        get_document_model(),  # This will resolve to 'documents.CustomDocument'
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='+'
+    )
+
     content_panels = [
         FieldPanel('subtitle'),
         FieldPanel('body'),
         FieldPanel('image'),
+        FieldPanel('document'),
     ]
