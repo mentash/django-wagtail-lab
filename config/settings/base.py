@@ -28,6 +28,7 @@ INSTALLED_APPS = [
     "search",
     "apps.images",
     "apps.documents",
+    "apps.blog",
     "wagtail.contrib.forms",
     "wagtail.contrib.redirects",
     "wagtail.embeds",
