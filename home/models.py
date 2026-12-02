@@ -11,6 +11,8 @@ class HomePage(Page):
     subtitle = models.CharField(max_length=100, blank=True, null=True)
     body = RichTextField(blank=True, null=True)
 
+    max_count = 1
+
     # Optional foreign key to the custom image model defined in apps/images/models.py
     image = models.ForeignKey(
         # Figures out what the image model is`
