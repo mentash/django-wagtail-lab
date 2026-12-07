@@ -32,8 +32,19 @@ class HomePage(Page):
         related_name='+'
     )
 
+    # Internal CTA URL (link to another page within the Wagtail site)
+    cta_url = models.ForeignKey(
+        # Assuming the CTA URL is a link to another page within the Wagtail site
+        'wagtailcore.Page',  
+        null=True,
+        blank=True,
+        on_delete=models.SET_NULL,
+        related_name='+'
+    )
+
     content_panels = [
         FieldPanel('subtitle'),
+        FieldPanel('cta_url'),
         FieldPanel('body'),
         FieldPanel('image'),
         FieldPanel('document'),

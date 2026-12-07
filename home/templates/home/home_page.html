@@ -12,19 +12,30 @@
 
     <h1>{{ page.title }}</h1>
     <h2>{{ page.subtitle }}</h2>
+    
+    {% if page.cta_url %}
+        {# page.cta_url is a Page ForeignKey: .url is the target page's URL #}
+        <a href="{{ page.cta_url.url }}">Call to Action</a>
+        {# page.cta_url.title is the title of the linked (target) page #}
+        <h2><a href="{{ page.cta_url.url }}">
+            {{ page.cta_url.title }}
+        </a></h2>
+    {% endif %}
 
-{% if page.body %}
-    {{ page.body|richtext }}
-{% endif %}
+    <hr>    
 
-{% if page.image %}
-    {% image page.image fill-150x150 format-jpeg %}
+    {% if page.body %}
+        {{ page.body|richtext }}
+    {% endif %}
 
-    {# Save the image to a variable and use it in the template#}
-    {% image page.image fill-150x150 format-jpeg as profile_img %}
-    {{ profile_img.url }}
+    {% if page.image %}
+        {% image page.image fill-150x150 format-jpeg %}
 
-{% endif %}
+        {# Save the image to a variable and use it in the template#}
+        {% image page.image fill-150x150 format-jpeg as profile_img %}
+        {{ profile_img.url }}
+
+    {% endif %}
 
 {% if page.document %}
     <a href="{{ page.document.url }}">{{ page.document.title }}</a>

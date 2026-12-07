@@ -11,4 +11,16 @@
     {{ page.body|richtext }}
     </h3>
 
+    <hr>
+    <hr>
+
+    {% for blog_page in blog_pages %}
+        <h4>{{ blog_page.title }}</h4>
+        <p>{{ blog_page.subtitle }}</p>
+        <a href="{{ blog_page.url }}">Read More</a>
+        <div>{{ blog_page.body|richtext }}</div>
+        <hr>
+    {% endfor %}
+
+
 {% endblock %}
