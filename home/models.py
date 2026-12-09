@@ -11,7 +11,11 @@ from wagtail.models import Page
 
 class HomePage(Page):
     subtitle = models.CharField(max_length=100, blank=True, null=True)
-    body = RichTextField(blank=True, null=True)
+    body = RichTextField(
+        blank=True, 
+        null=True,
+        features=["h3", "p"]
+    )
 
     max_count = 1
 
