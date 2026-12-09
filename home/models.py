@@ -3,6 +3,8 @@ from wagtail.admin.panels import FieldPanel
 from wagtail.fields import RichTextField
 from wagtail.images import get_image_model
 from wagtail.documents import get_document_model
+from django.core.exceptions import ValidationError
+
 
 from wagtail.models import Page
 
@@ -42,10 +44,33 @@ class HomePage(Page):
         related_name='+'
     )
 
+    cta_external_url = models.URLField(blank=True, null=True)
+
+
     content_panels = [
         FieldPanel('subtitle'),
         FieldPanel('cta_url'),
+        FieldPanel('cta_external_url'),
         FieldPanel('body'),
         FieldPanel('image'),
         FieldPanel('document'),
     ]
+
+
+    # Returns the URL for the CTA, 
+    # preferring the internal URL if set, otherwise the external URL.
+    @property
+    def get_cta_url(self):
+        if self.cta_url:
+            return self.cta_url.url
+        elif self.cta_external_url:
+            return self.cta_external_url
+        return None
+    
+    # Only one of cta_url or cta_external_url can be set at a time
+    def clean(self):
+        super().clean()
+        # Ensure that only one of cta_url or cta_external_url is set
+        if self.cta_url and self.cta_external_url:
+            raise ValidationError("You can only set either an internal CTA URL or an external CTA URL, not both.")
+
