@@ -1,4 +1,10 @@
 from django.db import models
+from django.test.utils import tag
+
+from modelcluster.fields import ParentalKey
+from modelcluster.tags import ClusterTaggableManager
+from taggit.models import TaggedItemBase
+
 from wagtail.models import Page
 from wagtail.fields import RichTextField
 from wagtail.admin.panels import FieldPanel
@@ -35,6 +41,13 @@ class BlogIndexPage(Page):
         # Return the new context including child blog pages to the template
         return context
 
+# Intermediate model for tagging BlogPage instances
+class BlogPageTag(TaggedItemBase):
+    content_object = ParentalKey(
+        'blog.BlogPage',
+        related_name='tagged_items',
+        on_delete=models.CASCADE
+    )
 
 # Blog post/detail page
 class BlogPage(Page):
@@ -48,6 +61,10 @@ class BlogPage(Page):
     subtitle = models.CharField(max_length=100, blank=True)
     body = RichTextField(blank=True)
 
+    tags = ClusterTaggableManager(
+        through='blog.BlogPageTag', 
+        blank=True
+        )
     image  = models.ForeignKey(
         get_image_model(),
         on_delete=models.SET_NULL,
@@ -94,4 +111,5 @@ class BlogPage(Page):
         FieldPanel('subtitle'),
         FieldPanel('body'),
         FieldPanel('image'),
+        FieldPanel('tags'),
     ]
