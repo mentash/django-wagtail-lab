@@ -9,7 +9,11 @@ authors = [
 requires-python = ">=3.14.7"
 dependencies = [
     "django==6.1.4",
+<<<<<<< HEAD
     "psycopg[binary]==3.3.11",
+=======
+    "psycopg[binary]==3.3.10",
+>>>>>>> 30175c8cd06b8399c958c629cd7160d539676409
     "wagtail==8.1.1",
 ]
 
