@@ -8,7 +8,7 @@ from wagtail.snippets.views.snippets import SnippetViewSet
 @register_snippet
 class TagSnippetViewSet(SnippetViewSet):
     model = Tag
-    icon = "tag"
+    # icon = "tag"
     add_to_admin_menu = True
     menu_label = "Tags" # Label for the admin menu item
     menu_icon = "tag"

@@ -42,10 +42,7 @@ class BlogIndexPage(Page):
         return context
 
 
-
-
-
-# Intermediate model for tagging BlogPage instances
+# Intermediate/through model for tagging BlogPage instances
 class BlogPageTags(TaggedItemBase):
     # Define the parent key to link BlogPage instances to BlogPageTags
     content_object = ParentalKey(
@@ -53,9 +50,6 @@ class BlogPageTags(TaggedItemBase):
         related_name='tagged_items',
         on_delete=models.CASCADE
     )
-
-
-
 
 
 # Blog post/detail page

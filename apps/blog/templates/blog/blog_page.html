@@ -20,7 +20,7 @@
     <h3>Tags:</h3>
     <ul>
         {% for tag in page.tags.all %}
-            <li>{{ tag.name }} and <a href="/tags/{{ tag.slug }}/">{{ tag.slug }}</a></li>
+            <li>{{ tag.name }} and <a href="/blog?tags={{ tag.slug }}">{{ tag.slug }}</a></li>
         {% endfor %}
     </ul>
 
