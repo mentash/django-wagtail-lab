@@ -14,7 +14,7 @@ class HomePage(Page):
     body = RichTextField(
         blank=True, 
         null=True,
-        features=["h3", "p"]
+        features=["h3"]
     )
 
     max_count = 1

@@ -2,7 +2,7 @@ from django.db import models
 from django.test.utils import tag
 
 from modelcluster.fields import ParentalKey
-from modelcluster.tags import ClusterTaggableManager
+from modelcluster.contrib.taggit import ClusterTaggableManager
 from taggit.models import TaggedItemBase
 
 from wagtail.models import Page
@@ -41,13 +41,22 @@ class BlogIndexPage(Page):
         # Return the new context including child blog pages to the template
         return context
 
+
+
+
+
 # Intermediate model for tagging BlogPage instances
-class BlogPageTag(TaggedItemBase):
+class BlogPageTags(TaggedItemBase):
+    # Define the parent key to link BlogPage instances to BlogPageTags
     content_object = ParentalKey(
         'blog.BlogPage',
         related_name='tagged_items',
         on_delete=models.CASCADE
     )
+
+
+
+
 
 # Blog post/detail page
 class BlogPage(Page):
@@ -61,10 +70,12 @@ class BlogPage(Page):
     subtitle = models.CharField(max_length=100, blank=True)
     body = RichTextField(blank=True)
 
+    # Tags field for tagging blog pages with categories
     tags = ClusterTaggableManager(
-        through='blog.BlogPageTag', 
+        through='blog.BlogPageTags', 
         blank=True
         )
+
     image  = models.ForeignKey(
         get_image_model(),
         on_delete=models.SET_NULL,
@@ -87,11 +98,6 @@ class BlogPage(Page):
         if not self.image:
             errors['image'] = 'An image is required for the blog post.'
 
-        # Check if both external and internal CTA fields are set simultaneously
-        if self.external_cta and self.internal_cta:
-            errors['external_cta'] = 'Can not have both fields set at the same time. Only one of external or internal CTA can be set.'
-            errors['internal_cta'] = 'Can not have both fields set at the same time. Only one of external or internal CTA can be set.'
-
         # Check if the title, subtitle, or slug contains the word "blog" and add an error if it does
         if 'blog' in self.title.lower():
             errors['title'] = 'The title should not contain the word "blog".'
@@ -103,7 +109,6 @@ class BlogPage(Page):
             errors['slug'] = 'The slug should not contain the word "blog".'
 
         if errors:
-            from django.core.exceptions import ValidationError
             raise ValidationError(errors)
 
     # Define Page's field panels for the admin interface
